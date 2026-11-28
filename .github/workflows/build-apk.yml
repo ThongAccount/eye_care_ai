@@ -89,7 +89,14 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Pin the exact toolchain that produced green build-110.
+          # Flutter stable moved 3.47.8 -> 3.50.1 and now requires
+          # Gradle >= 9.3.1 and AGP >= 9.1.1; workmanager 0.9.3 fails to
+          # compile under AGP 9.x (GeneratedPluginRegistrant: cannot find
+          # symbol WorkmanagerPlugin), so tracking stable broke the build.
+          # Pin until the Gradle/AGP/workmanager upgrade is done properly.
           channel: stable
+          flutter-version: 3.47.8
           cache: true
           cache-key: flutter-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
 
